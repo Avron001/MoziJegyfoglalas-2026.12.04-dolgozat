@@ -135,7 +135,27 @@ namespace MoziJegyfoglalas
         // 2. FELADAT – 25 pont
         private static void Foglalas()
         {
-            Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            //Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+
+            Console.WriteLine("Kérem adja meg, melyik helyek szeretné lefoglalni!");
+            int valasztas = SzamBekeres("Helyszám: ");
+
+            if (valasztas < 1 || valasztas > 20) 
+            {
+                Console.WriteLine("Nincs ilyen számú hely!");
+                return;
+            }
+
+            if (Foglalt[valasztas - 1])
+            {
+                Console.WriteLine($"A(z) {valasztas}. hely már foglalt!");
+            }
+            else
+            {
+                Foglalt[valasztas - 1] = true;
+                Console.WriteLine($"Sikeres foglalás a(z) {valasztas}. helyre. A hely ára: {HelyAra(valasztas)}");
+            }
+
         }
 
         // 3. FELADAT – 20 pont
