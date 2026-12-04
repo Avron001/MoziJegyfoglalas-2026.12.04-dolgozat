@@ -112,7 +112,7 @@ namespace MoziJegyfoglalas
         // 1. FELADAT – 15 pont
         private static void HelyekKiirasa()
         {
-            Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
+            //Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
             for (int i = 0; i < Foglalt.Length; i++)
             {
                 string allapot;
