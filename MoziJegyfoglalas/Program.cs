@@ -137,7 +137,7 @@ namespace MoziJegyfoglalas
         {
             //Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
 
-            Console.WriteLine("Kérem adja meg, melyik helyek szeretné lefoglalni!");
+            Console.WriteLine("Kérem adja meg, melyik helyet szeretné lefoglalni!");
             int valasztas = SzamBekeres("Helyszám: ");
 
             if (valasztas < 1 || valasztas > 20) 
@@ -161,7 +161,26 @@ namespace MoziJegyfoglalas
         // 3. FELADAT – 20 pont
         private static void Lemondas()
         {
-            Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            //Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+
+            Console.WriteLine("Kérem adja meg, melyik helyet szeretné lemondani!");
+            int valasztas = SzamBekeres("Helyszám: ");
+
+            if (valasztas < 1 || valasztas > 20)
+            {
+                Console.WriteLine("Nincs ilyen számú hely!");
+                return;
+            }
+
+            if (!Foglalt[valasztas - 1])
+            {
+                Console.WriteLine($"A(z) {valasztas}. hely szabad!");
+            }
+            else
+            {
+                Foglalt[valasztas - 1] = false;
+                Console.WriteLine($"Sikeres lemondás a(z) {valasztas}. helyre.");
+            }
         }
 
         // 4. FELADAT – 25 pont
