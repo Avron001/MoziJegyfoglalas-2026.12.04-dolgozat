@@ -32,15 +32,57 @@ namespace MoziJegyfoglalas
 
                 switch (valasztas)
                 {
-                    case 1: HelyekKiirasa(); break;
-                    case 2: Foglalas(); break;
-                    case 3: Lemondas(); break;
-                    case 4: Statisztika(); break;
-                    case 5: ElsoSzabadHely(); break;
+                    case 1: 
+                        { 
+                            Console.Clear();
+                            HelyekKiirasa(); 
+                            Vissza();
+                            break; 
+                        }
+                    case 2:
+                        {
+                            Console.Clear();
+                            Foglalas();
+                            Vissza();
+                            break;
+                        }
+                    case 3: 
+                        {
+                            Console.Clear();
+                            Lemondas();
+                            Vissza();
+                            break; 
+                        }
+
+                    case 4:
+                        {
+                            Console.Clear();
+                            Statisztika();
+                            Vissza();
+                            break;
+                        }
+                    case 5:
+                        {
+                            Console.Clear();
+                            ElsoSzabadHely();
+                            Vissza();
+                            break;
+                        }
                     case 0: return;
-                    default: Console.WriteLine("Nincs ilyen menüpont."); break;
+                    default:
+                        {
+                            Console.WriteLine("Nincs ilyen menüpont.");
+                            break;
+                        }
                 }
             }
+        }
+
+        private static void Vissza()
+        {
+            Console.WriteLine("Vissza a menübe (enter)");
+            string vissza = Console.ReadLine();
+            Console.Clear();
         }
 
         // KÉSZ: biztonságos egészszám-beolvasás.
@@ -71,6 +113,23 @@ namespace MoziJegyfoglalas
         private static void HelyekKiirasa()
         {
             Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
+            for (int i = 0; i < Foglalt.Length; i++)
+            {
+                string allapot;
+                if (Foglalt[i])
+                {
+                    allapot = "X";
+                }
+                else
+                {
+                    allapot = "O";
+                }
+
+                Console.WriteLine($"{i + 1}. {allapot}, hely ára: {HelyAra(i+1)}");
+            }
+
+
+
         }
 
         // 2. FELADAT – 25 pont
