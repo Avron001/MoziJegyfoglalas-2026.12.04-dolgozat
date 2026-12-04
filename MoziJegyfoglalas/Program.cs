@@ -223,7 +223,7 @@ namespace MoziJegyfoglalas
                     return;
                 }
             }
-            Console.WriteLine("Nincsen szabad hely.");
+            Console.WriteLine("Nincs szabad hely.");
         }
     }
 }
